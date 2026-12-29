@@ -1,0 +1,12 @@
+CheatManagerEnablerMod : 1
+ConsoleEnablerMod : 1
+FreeFly : 1
+SkyImage : 1
+BPML_GenericFunctions : 0
+BPModLoaderMod : 0
+ConsoleCommandsMod : 0
+SplitScreenMod : 0
+LineTraceMod : 0
+
+; Built-in keybinds, do not move up!
+Keybinds : 1

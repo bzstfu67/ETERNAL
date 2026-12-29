@@ -1,0 +1,2 @@
+pawn=UObject: 000001E323047CE8
+meshes=4

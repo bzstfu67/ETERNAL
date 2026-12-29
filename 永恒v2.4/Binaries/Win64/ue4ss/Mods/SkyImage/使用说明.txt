@@ -1,0 +1,57 @@
+SkyImage v2 · 局内天空自定义
+================================
+
+一、这版做了什么
+  在“局内”（对局地图里）把天空换掉，用的是引擎的天空大气参数：
+  整个天空的底色、太阳方向的颜色、地面雾色，全部由你给的图片算出来。
+  · 进图后自动生效（1~2 秒）
+  · F8 关闭 → 还原原版天空；再按 F8 开启
+  · 换地图 / 重开对局会自动重新套用
+
+二、为什么不是“把图片贴上去”
+  实测结论（本机 UE5.7 + UE4SS 4.0.0）：
+  运行期只要动材质贴图参数，游戏进程立刻退出。一共验证了 6 种写法：
+    1. StaticMeshComponent:CreateDynamicMaterialInstance(元素, 材质, 名字)     → 崩
+    2. KismetMaterialLibrary.CreateDynamicMaterialInstance(世界, 材质, 名, 0)  → 崩
+    3. 用引擎自带材质（M_SnowSky）走同一条路                                   → 崩
+    4. 拿游戏里现成的 MaterialInstanceDynamic，把参数换成引擎自带贴图          → 崩
+    5. 换成自己导入的贴图                                                      → 崩
+    6. 直接读天空球网格的材质表                                                 → 崩
+  也就是说“把 PNG 当天空贴图”这条路在这个版本上完全走不通，不是参数没填对。
+  能安全改的只有大气/雾/太阳这些数值参数，所以做成了“按图片配色染天空”。
+
+三、怎么用
+  0) 面板里直接改（最省事）
+     面板 → 设置分区 → 下排卡片「主题配色 · 局内天空」：
+       · 「局内天空」开关：开 / 关
+       · 「选天空颜色…」：弹出调色板，选完立刻写进配置，游戏里 1 秒内自己变
+       · 「用图片配色…」：选一张图，自动取上/中/下三段颜色算成天空色
+       · 右边小色块 + 文字：当前天空色值
+
+  1) 直接把图片换算成配色（命令行版）
+     在 PowerShell 里：
+       cd "D:\Windows-patched\Windows\MetroScenes\Binaries\Win64\ue4ss\Mods\SkyImage"
+       .\make_sky_colors.ps1 -Image "C:\图片\你的图.jpg"
+     它会自动采样图片上部（天空区）、中部（地平线）、下部（地面），
+     写进 sky_config.ini，然后进游戏就生效。
+
+  2) 手动改 sky_config.ini
+       enabled=1              开
+       rayleigh=R,G,B         天空主色（0~7 之间，越大越亮越偏这个色）
+       rayleigh_scale=        主色强度
+       mie=R,G,B              太阳方向/地平线颜色
+       mie_scale=             强度
+       luminance=             整体亮度
+       fog=R,G,B              地面雾色
+     改完在游戏里按两次 F8（关一次、开一次）即可看到。
+
+四、文件
+  scripts\main.lua       模组本体（日志前缀 [SkyImage]）
+  sky_config.ini         配色配置
+  make_sky_colors.ps1    图片 → 配色 换算脚本
+  sky.png                示例图片（仅参考，不参与渲染）
+
+五、回退
+  把 sky_config.ini 里 enabled 改成 0，或在游戏里按 F8 关闭，
+  天空立刻回到原版；不想用就删掉 Mods\SkyImage 并把 mods.txt 里
+  SkyImage 那行改成 0。

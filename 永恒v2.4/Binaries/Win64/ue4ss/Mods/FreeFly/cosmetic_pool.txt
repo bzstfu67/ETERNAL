@@ -1,0 +1,6 @@
+/Game/MetroGame/Cosmetics/SponsorSkins/AsukaEVA/SK_Asuka_EVA.SK_Asuka_EVA
+/Game/MetroGame/Cosmetics/SponsorSkins/HalloweenMummy/AT_F_Jacket_168_int.AT_F_Jacket_168_int
+/Game/MetroGame/Cosmetics/SponsorSkins/Nailong/SK_Nailong.SK_Nailong
+/Game/MetroGame/Cosmetics/SponsorSkins/GawrGura/SK_GawrGura.SK_GawrGura
+/Game/MetroGame/Cosmetics/SponsorSkins/Bike/SK_Bike.SK_Bike
+/Game/MetroGame/Cosmetics/SponsorSkins/Marmoris/SK_Marmoris.SK_Marmoris

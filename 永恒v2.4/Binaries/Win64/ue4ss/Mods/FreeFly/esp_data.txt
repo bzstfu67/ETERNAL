@@ -1,0 +1,2 @@
+MESP2|box=1|hp=0|dist=1|warn=0
+END

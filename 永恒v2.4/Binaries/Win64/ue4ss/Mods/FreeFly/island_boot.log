@@ -1,0 +1,15 @@
+﻿21:26:20.874 panel panel revealed, cloak off
+[2026-12-29 21:26:21] island ready frames=284 ms=2280 fps=124.6 cost=1.26ms push=0.27ms gap=8.03ms
+[2026-12-29 21:26:21] island steady(from 1007ms) frames=159 ms=1273 fps=124.9 cost=1.26ms push=0.27ms gap=8.03ms
+[2026-12-29 21:26:23] panel slide frames=17 ms=352 fps=59.4 paint=0.7ms mid=286ms
+[2026-12-29 21:26:24] panel slide frames=17 ms=341 fps=60.1 paint=0.8ms mid=283ms
+[2026-12-29 21:26:36] panel slide frames=18 ms=385 fps=60.2 paint=0.7ms mid=299ms
+[2026-12-29 21:26:38] panel slide frames=18 ms=390 fps=59.6 paint=0.7ms mid=302ms
+[2026-12-29 21:26:40] panel slide frames=22 ms=424 fps=62.1 paint=0.7ms mid=354ms
+[2026-12-29 21:26:40] panel slide frames=18 ms=337 fps=63.2 paint=0.7ms mid=285ms
+[2026-12-29 21:26:41] panel slide frames=17 ms=366 fps=59.9 paint=0.8ms mid=284ms
+[2026-12-29 21:26:41] panel slide frames=18 ms=354 fps=62.1 paint=0.7ms mid=290ms
+[2026-12-29 21:26:42] panel slide frames=17 ms=369 fps=59.9 paint=0.8ms mid=284ms
+[2026-12-29 21:26:46] panel slide frames=17 ms=341 fps=60.7 paint=0.8ms mid=280ms
+[2026-12-29 21:26:48] panel slide frames=27 ms=506 fps=60.8 paint=0.7ms mid=444ms
+[2026-12-29 21:26:58] island close(hold=16 shrink=79 fade=42) frames=137 ms=1123 fps=122.0 cost=1.35ms push=0.16ms gap=32.16ms
